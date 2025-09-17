@@ -1,0 +1,105 @@
+create table topicmap
+(
+  id int not null auto_increment,
+  address varchar(255) not null,
+  topic varchar(255) not null,
+  subject varchar(128),
+  min_care double default 0.0,
+  primary key(id)
+) engine innodb;
+
+create unique index topicmap_unique on topicmap(address, topic, subject);
+
+
+create table tx_notify
+(
+  topicmap_id int not null,
+  tx varchar(64) not null,
+  publish_id varchar(64) not null
+) engine innodb;
+
+
+create table electrum_servers
+(
+  id int not null auto_increment,
+  host varchar(128) not null,
+  port int not null,
+  chain varchar(32) not null default 'btc',
+  proto varchar(32) not null default 'tcp',
+  topic varchar(255) not null,
+  primary key(id)
+) engine innodb;
+
+create unique index electrum_servers_unique on electrum_servers(host, port);
+
+drop table electrum_status;
+create table electrum_status
+(
+  id int not null,
+  utxo varchar(64),
+  height int default 0,
+  blocktime DATETIME,
+  version varchar(128),
+  conn_status varchar(128),
+  conn_time DATETIME,
+  notify_status varchar(128),
+  notify_time DATETIME,
+  primary key(id)
+) engine innodb;
+
+alter table electrum_status add column uptime varchar(128);
+alter table electrum_status add column merkle varchar(64);
+alter table electrum_status add column nonce bigint;
+
+alter table electrum_servers add column chain varchar(32) not null default 'btc';
+
+
+
+create table electrum_history
+(
+  id int not null auto_increment,
+  server_id int not null,
+  time DATETIME,
+  status varchar(128),
+  primary key(id)
+) engine innodb;
+
+create index electrum_history_idx on electrum_history(server_id, time);
+
+create table stock_tickers 
+(
+  ticker varchar(32) unique not null,
+  primary key(ticker)
+) engine innodb;
+
+
+insert into topicmap (address,topic,subject) values ('1PakofXVmhuN47Yct4Mrt7mfuP6k47ar3y', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'superfriend');
+insert into topicmap (address,topic,subject) values ('18ZAUbfX4ajnp6k6zQRWMVvsWzscfrHzbo', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'superfriend');
+insert into topicmap (address,topic,subject) values ('175RwBR9ezqsGMTDfk9kNUSZ7uiS3YMzy9', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'superfriend');
+insert into topicmap (address,topic,subject) values ('1AiP5Kt8iLoB5c2z5U3Vo7vi7vP2i2mzYK', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'superfriend');
+insert into topicmap (address,topic,subject) values ('1FRSF299bJE1zgAMW2bWdyunHnDjVUhy1F', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'superfriend');
+
+insert into topicmap (address,topic,subject) values ('17337aEu6tCbQKW36jtMQfr3YWqpYLuSMp', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'jdestefanis');
+insert into topicmap (address,topic,subject) values ('14gSD6Uf93ovjPbr6PtbkkDwAgEUswmqhL', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'brain v2 challenge');
+
+
+insert into topicmap (address,topic,subject) values ('1PppPPPqjHrcyEVNYeThk5e34fo7tdHRTr', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'p2pool');
+insert into topicmap (address,topic,subject) values ('1JEnnyhsKhp2HofvzKgk89rRPrv9CeUJTv', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'p2pool');
+insert into topicmap (address,topic,subject) values ('1JERKFaCeVPWocwKp44zqeE2B61pV5kmyn', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'jerk');
+insert into topicmap (id,address,topic,subject) values (6,'1DiCestoZZ3mLsfgyT3FiLEhwv53Jx3sgj', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'stoat');
+insert into topicmap (address,topic,subject) values ('12o9kVUrMLTivkk74HnNE76bTGmctit4ZV', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', '1209k');
+insert into topicmap (address,topic,subject) values ('12o9kFcVBome5oAoR1Yq846z646mZCPqSL', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', '1209k faucet');
+insert into topicmap (address,topic,subject) values ('1JdDivE5JnYjrARVRn89XmJj4so4Tcx3dL', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'jd div');
+insert into topicmap (address,topic,subject) values ('1FDkcZU78MuXxFbt26H1Qgey51C9JmQAWy', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'slush');
+insert into topicmap (address,topic,subject) values ('38365937e4a4e113ecd6b7d24094576812c7a77fc375166283736a4c2b189fdc15da402f71381c160526c71c3e32c0bac905c143dbf3ce1ae365282c48fb72cf', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'main');
+insert into topicmap (address,topic,subject) values ('0f57a4f7cdaa01d6c328b37003bcad2d31983bb51e05f67426b746ff7bb050adabf07d0dbea4fbf1f247b53a26fce1753f01701d1071aff6d9d9b8edd727267d', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'catbus');
+insert into topicmap (address,topic,subject) values ('7896c1de1e5196ca32793565b4f05a5b4cc45d5d88cb5cc7c1b669b8abcaf3cea7578f0d518532b902f3f029a49f60dbda284d0819025560bb2b2b2c3d6d02df', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'april');
+insert into topicmap (address,topic,subject) values ('9a3a307fe1ff9bdca80743687f5123efdf35d88eef7465d1292a7d978fd05bf6dc08385d429b485997e6a4e2befd888d4e54adeda8dd9859fa0e01866792e9d7', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'komar');
+insert into topicmap (address,topic,subject) values ('eb0f293c3dfff99fe2ba14f9414c18a69960308bddfcfc04d38ce3ce7fff80e87fd4893c024013398962909eccea4d8714b467e7c8fe82d7e448baabf66b3b84', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'zoey');
+insert into topicmap (address,topic,subject) values ('d2b6ce6350a8fcf000e06d6f4d7ca9c53a248fb0e77cf471d9006aeab1f756c4fadfda9101f0716c1277300f0c5d932ad8b606d07e5467444ad0da273baadce7', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'gene');
+insert into topicmap (address,topic,subject) values ('15ec36d752ab0ecdfad0ebdfc0dec1bb81eb5e6a3963c9b56693920be91ea5cf5c8e360e458b8414949d8e5361a28331570a67e91c3f5c538a8a268fc101aab3', 'arn:aws:sns:us-west-2:615289640696:bitcoin-fdk', 'kendra');
+
+insert into topicmap (address,topic,subject) values ('0f57a4f7cdaa01d6c328b37003bcad2d31983bb51e05f67426b746ff7bb050adabf07d0dbea4fbf1f247b53a26fce1753f01701d1071aff6d9d9b8edd727267d', 'arn:aws:sns:us-west-2:615289640696:bitcoin-april', 'catbus');
+insert into topicmap (address,topic,subject) values ('7896c1de1e5196ca32793565b4f05a5b4cc45d5d88cb5cc7c1b669b8abcaf3cea7578f0d518532b902f3f029a49f60dbda284d0819025560bb2b2b2c3d6d02df', 'arn:aws:sns:us-west-2:615289640696:bitcoin-april', 'april');
+
+insert into topicmap (address,topic,subject) values ('9a3a307fe1ff9bdca80743687f5123efdf35d88eef7465d1292a7d978fd05bf6dc08385d429b485997e6a4e2befd888d4e54adeda8dd9859fa0e01866792e9d7', 'arn:aws:sns:us-west-2:615289640696:bitcoin-komar', 'komar');
